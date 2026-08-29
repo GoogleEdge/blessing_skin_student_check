@@ -1,0 +1,19 @@
+{
+  "name": "student-identity-check",
+  "version": "1.0.0",
+  "title": "GoogleEdge\\StudentCheck::general.title",
+  "description": "GoogleEdge\\StudentCheck::general.description",
+  "author": "GoogleEdge",
+  "url": "https://github.com/GoogleEdge/blessing_skin_student_check",
+  "namespace": "GoogleEdge\\StudentCheck",
+  "require": {
+    "blessing-skin-server": "^6.0.2"
+  },
+  "enchants": {
+    "config": "Configuration",
+    "icon": {
+      "fa": "user-check",
+      "bg": "blue"
+    }
+  }
+}
