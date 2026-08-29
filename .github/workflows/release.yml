@@ -21,14 +21,14 @@ jobs:
           mkdir -p dist/student-identity-check
           cp package.json bootstrap.php callbacks.php README.md spec.md dist/student-identity-check/
           cp -r src views lang assets dist/student-identity-check/
-          (cd dist && zip -qr student-identity-check-1.1.0.zip student-identity-check)
+          (cd dist && zip -qr student-identity-check-1.1.1.zip student-identity-check)
 
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.1.0 \
-            dist/student-identity-check-1.1.0.zip \
+          gh release create v1.1.1 \
+            dist/student-identity-check-1.1.1.zip \
             --target "$GITHUB_SHA" \
-            --title "学生身份认证 1.1.0" \
+            --title "学生身份认证 1.1.1" \
             --notes-file README.md
