@@ -1,0 +1,17 @@
+title: Student verification review
+menu: Student verification
+pending: Pending
+approved: Approved
+rejected: Rejected
+user: User
+submitted_at: Submitted at
+status: Status
+actions: Actions
+approve: Approve
+reject: Reject
+note_placeholder: Rejection note (optional)
+empty: No records.
+approve_success: Student verification approved.
+reject_success: Student verification returned.
+already_reviewed: This verification record has already been reviewed.
+invalid_note: The rejection note must be no longer than 255 characters.

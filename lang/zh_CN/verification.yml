@@ -1,0 +1,9 @@
+title: 学生认证
+description: 请填写真实姓名、班级编号和座位号，提交后等待管理员审核。
+pending: 学生认证提交，等待管理员审核。
+approved: 学生认证成功。
+submit: 提交认证
+fields:
+  real_name: 真实姓名
+  class_code: 班级编号（如七年十班填写710）
+  seat_number: 座位号

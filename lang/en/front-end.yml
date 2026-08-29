@@ -4,4 +4,4 @@ class: Class code (for example, 710 for grade 7 class 10)
 seat: Seat number
 name: Real name
 qq: First character of QQ announcement (optional)
-qq_hint: QQ group: :group; enter only the first character of the announcement.
+qq_hint: "QQ group: :group; enter only the first character of the announcement."

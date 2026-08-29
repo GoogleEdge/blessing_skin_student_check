@@ -1,0 +1,17 @@
+title: 学生认证审核
+menu: 学生认证
+pending: 待审核
+approved: 已通过
+rejected: 已退回
+user: 用户
+submitted_at: 提交时间
+status: 状态
+actions: 操作
+approve: 通过
+reject: 退回
+note_placeholder: 退回说明（可选）
+empty: 暂无记录。
+approve_success: 学生认证已通过。
+reject_success: 学生认证已退回。
+already_reviewed: 该认证记录已经处理。
+invalid_note: 退回说明不能超过255个字符。

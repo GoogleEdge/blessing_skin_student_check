@@ -1,0 +1,9 @@
+title: Student verification
+description: Enter your real name, class code and seat number, then wait for administrator review.
+pending: Student verification submitted. Waiting for administrator review.
+approved: Student verification approved.
+submit: Submit verification
+fields:
+  real_name: Real name
+  class_code: Class code (for example, 710 for grade 7 class 10)
+  seat_number: Seat number

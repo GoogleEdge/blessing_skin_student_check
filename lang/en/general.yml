@@ -1,5 +1,5 @@
-title: Student Identity Registration Check
-description: Check student identity fields during registration; the first four are required and the fifth is optional.
+title: Student Identity Verification
+description: Check student identity fields during registration and provide an approval workflow.
 config:
   notice: Confirm the motto and QQ group announcement character before accepting registrations. The QQ number is only shown on the registration page; this plugin does not call QQ APIs.
   motto: Motto keywords
@@ -8,9 +8,9 @@ config:
   qq_group_description: Only tells applicants which group to inspect. It is not used for network requests or automatic announcement lookup.
   qq_notice_char: First character of QQ announcement
   qq_notice_char_description: Enter the first Unicode character of the announcement. Applicants may leave this field blank; a non-empty answer must match exactly.
-  qq_notice_char_placeholder: For example: 学
+  qq_notice_char_placeholder: "For example: 学"
 messages:
-  motto: Enter the old motto containing all eight characters: 明德厚学笃行致远.
+  motto: "Enter the old motto containing all eight characters: 明德厚学笃行致远."
   class: The class code must be three digits, for example 710 for grade 7 class 10.
   seat: The seat number must be a positive integer with 1 to 3 digits.
   name: Enter your real name; it must be no longer than 64 characters.

@@ -1,0 +1,116 @@
+{% if verification and verification.status == 'approved' %}
+  <div class="card card-success card-outline">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i class="fas fa-user-check mr-1"></i>
+        {{ trans('GoogleEdge\\StudentCheck::verification.title') }}
+      </h3>
+    </div>
+    <div class="card-body">
+      <i class="fas fa-check-circle text-success mr-1"></i>
+      {{ trans('GoogleEdge\\StudentCheck::verification.approved') }}
+    </div>
+  </div>
+{% elseif verification and verification.status == 'pending' %}
+  <div class="card card-primary card-outline">
+    <div class="card-header">
+      <h3 class="card-title">
+        <i class="fas fa-user-check mr-1"></i>
+        {{ trans('GoogleEdge\\StudentCheck::verification.title') }}
+      </h3>
+    </div>
+    <div class="card-body">
+      {% if notice_message %}
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle mr-1"></i>
+          {{ notice_message }}
+        </div>
+      {% endif %}
+      <i class="fas fa-clock text-primary mr-1"></i>
+      {{ trans('GoogleEdge\\StudentCheck::verification.pending') }}
+    </div>
+  </div>
+{% else %}
+  <form class="card card-warning card-outline" method="post" action="{{ url('/student-check/submit') }}">
+    {{ csrf_field() }}
+    <div class="card-header">
+      <h3 class="card-title">
+        <i class="fas fa-user-check mr-1"></i>
+        {{ trans('GoogleEdge\\StudentCheck::verification.title') }}
+      </h3>
+    </div>
+    <div class="card-body">
+      {% if error_message %}
+        <div class="alert alert-danger">
+          <i class="fas fa-exclamation-triangle mr-1"></i>
+          {{ error_message }}
+        </div>
+      {% endif %}
+
+      {% if verification and verification.review_note %}
+        <div class="alert alert-warning">
+          <i class="fas fa-info-circle mr-1"></i>
+          {{ verification.review_note }}
+        </div>
+      {% endif %}
+
+      <p>{{ trans('GoogleEdge\\StudentCheck::verification.description') }}</p>
+
+      <div class="form-group">
+        <label for="student-check-real-name">
+          {{ trans('GoogleEdge\\StudentCheck::verification.fields.real_name') }}
+        </label>
+        <input
+          id="student-check-real-name"
+          class="form-control"
+          type="text"
+          name="real_name"
+          value="{{ values.real_name }}"
+          maxlength="64"
+          required
+          autocomplete="name"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="student-check-class-code">
+          {{ trans('GoogleEdge\\StudentCheck::verification.fields.class_code') }}
+        </label>
+        <input
+          id="student-check-class-code"
+          class="form-control"
+          type="text"
+          name="class_code"
+          value="{{ values.class_code }}"
+          pattern="[1-9][0-9]{2}"
+          maxlength="3"
+          inputmode="numeric"
+          required
+        >
+      </div>
+
+      <div class="form-group mb-0">
+        <label for="student-check-seat-number">
+          {{ trans('GoogleEdge\\StudentCheck::verification.fields.seat_number') }}
+        </label>
+        <input
+          id="student-check-seat-number"
+          class="form-control"
+          type="text"
+          name="seat_number"
+          value="{{ values.seat_number }}"
+          pattern="[1-9][0-9]{0,2}"
+          maxlength="3"
+          inputmode="numeric"
+          required
+        >
+      </div>
+    </div>
+    <div class="card-footer">
+      <button class="btn btn-primary" type="submit">
+        <i class="fas fa-paper-plane mr-1"></i>
+        {{ trans('GoogleEdge\\StudentCheck::verification.submit') }}
+      </button>
+    </div>
+  </form>
+{% endif %}
