@@ -28,7 +28,7 @@ jobs:
         run: find bootstrap.php callbacks.php src -type f -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: Check manifest
-        run: php -r '$m = json_decode(file_get_contents("package.json"), true, 512, JSON_THROW_ON_ERROR); if ($m["name"] !== "student-identity-check" || $m["version"] !== "1.1.1" || $m["require"]["blessing-skin-server"] !== "^6.0.2") { exit(1); }'
+        run: php -r '$m = json_decode(file_get_contents("package.json"), true, 512, JSON_THROW_ON_ERROR); if ($m["name"] !== "student-identity-check" || $m["version"] !== "1.2.0" || $m["require"]["blessing-skin-server"] !== "^6.0.2") { exit(1); }'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -43,6 +43,6 @@ jobs:
           mkdir -p dist/student-identity-check
           cp package.json bootstrap.php callbacks.php README.md spec.md dist/student-identity-check/
           cp -r src views lang assets dist/student-identity-check/
-          (cd dist && zip -qr student-identity-check-1.1.1.zip student-identity-check)
-          unzip -tq dist/student-identity-check-1.1.1.zip
-          unzip -Z1 dist/student-identity-check-1.1.1.zip | grep -q '^student-identity-check/package.json$'
+          (cd dist && zip -qr student-identity-check-1.2.0.zip student-identity-check)
+          unzip -tq dist/student-identity-check-1.2.0.zip
+          unzip -Z1 dist/student-identity-check-1.2.0.zip | grep -q '^student-identity-check/package.json$'

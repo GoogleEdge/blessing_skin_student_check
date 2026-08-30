@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\View;
 return function (Filter $filter, Plugin $plugin, Dispatcher $events): void {
     GoogleEdge\StudentCheck\StudentVerification::ensureTable();
 
+    GoogleEdge\StudentCheck\StudentAccess::register($filter);
+    Hook::pushMiddleware(GoogleEdge\StudentCheck\StudentAccessMiddleware::class);
+
     Hook::addScriptFileToPage(
         $plugin->assets('register.js'),
         ['auth/register']

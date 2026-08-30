@@ -2,3 +2,4 @@ name: Enter your real name; it must be no longer than 64 characters.
 class: The class code must be three digits, for example 710 for grade 7 class 10.
 seat: The seat number must be a positive integer with 1 to 3 digits.
 pending: Your student verification is waiting for administrator review.
+student_verification_required: Complete student verification and wait for administrator approval before using this feature.
