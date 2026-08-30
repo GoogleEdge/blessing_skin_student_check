@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Events\RenderingHeader;
 use App\Services\Hook;
 use App\Services\Plugin;
 use Blessing\Filter;
@@ -101,19 +100,4 @@ return function (Filter $filter, Plugin $plugin, Dispatcher $events): void {
         'icon' => 'fa-user-check',
     ]);
 
-    $events->listen(RenderingHeader::class, function (RenderingHeader $event): void {
-        if (!request()->is('auth/register')) {
-            return;
-        }
-
-        $config = json_encode([
-            'qq_group' => (string) option('student_check_qq_group', ''),
-        ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-
-        $event->addContent(
-            '<script type="application/json" id="student-check-config">'.
-            ($config ?: '{}').
-            '</script>'
-        );
-    });
 };

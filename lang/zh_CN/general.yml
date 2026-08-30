@@ -1,17 +1,2 @@
 title: 学生身份认证
-description: 注册时校验学生身份信息，并提供认证审核功能。
-config:
-  notice: 请先确认校训关键字和QQ群公告首字配置正确。QQ群号只显示在注册页提示中，插件不会调用QQ接口。
-  motto: 校训关键字
-  motto_description: 默认按“明德厚学笃行致远”逐字检查；空白、标点和符号会被忽略。修改后会按修改后的每个不同字符检查。
-  qq_group: QQ群号
-  qq_group_description: 仅用于告诉注册者应查看哪个群，不参与网络请求或自动读取群公告。
-  qq_notice_char: QQ群公告首字
-  qq_notice_char_description: 填写公告的第一个 Unicode 字符。注册者可以留空；如果填写，则必须与此值完全一致。
-  qq_notice_char_placeholder: 例如：学
-messages:
-  motto: 请填写包含“明德厚学笃行致远”八个字的旧校训。
-  class: 班级编号必须填写为三位数字，例如七年十班填写 710。
-  seat: 座位号必须填写为 1 至 3 位正整数。
-  name: 请填写真实姓名，长度不能超过 64 个字符。
-  qq: QQ群公告首字填写错误，或格式不是单个字符。
+description: 注册时校验学生个人信息，并提供认证审核功能。

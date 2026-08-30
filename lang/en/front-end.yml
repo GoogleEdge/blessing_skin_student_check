@@ -1,7 +1,3 @@
-motto: Old school motto (must contain all eight required characters)
-motto_hint: Whitespace, punctuation and symbols may be included and will be ignored.
 class: Class code (for example, 710 for grade 7 class 10)
 seat: Seat number
 name: Real name
-qq: First character of QQ announcement (optional)
-qq_hint: "QQ group: :group; enter only the first character of the announcement."
