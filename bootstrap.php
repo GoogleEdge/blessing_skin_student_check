@@ -91,6 +91,10 @@ return function (Filter $filter, Plugin $plugin, Dispatcher $events): void {
                     '{verification}/reject',
                     'VerificationController@reject'
                 )->name('student-check.reject');
+                Route::post(
+                    '{verification}/update-approved',
+                    'VerificationController@updateApproved'
+                )->name('student-check.update-approved');
             });
     });
 

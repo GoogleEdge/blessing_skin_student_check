@@ -9,9 +9,12 @@ status: 状态
 actions: 操作
 approve: 通过
 reject: 退回
+update: 保存修改
 note_placeholder: 退回说明（可选）
 empty: 暂无记录。
 approve_success: 学生认证已通过。
 reject_success: 学生认证已退回。
+update_success: 已通过用户的学生认证数据已更新。
 already_reviewed: 该认证记录已经处理。
+only_approved: 只有已通过的学生认证记录可以修改。
 invalid_note: 退回说明不能超过255个字符。

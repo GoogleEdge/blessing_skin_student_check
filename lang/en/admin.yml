@@ -9,9 +9,12 @@ status: Status
 actions: Actions
 approve: Approve
 reject: Reject
+update: Save changes
 note_placeholder: Rejection note (optional)
 empty: No records.
 approve_success: Student verification approved.
 reject_success: Student verification returned.
+update_success: Approved student verification data updated.
 already_reviewed: This verification record has already been reviewed.
+only_approved: Only approved student verification records can be edited.
 invalid_note: The rejection note must be no longer than 255 characters.

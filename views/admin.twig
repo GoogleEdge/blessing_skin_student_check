@@ -51,7 +51,7 @@
               <th>{{ trans('GoogleEdge\\StudentCheck::verification.fields.seat_number') }}</th>
               <th>{{ trans('GoogleEdge\\StudentCheck::admin.submitted_at') }}</th>
               <th>{{ trans('GoogleEdge\\StudentCheck::admin.status') }}</th>
-              {% if status == 'pending' %}
+              {% if status == 'pending' or status == 'approved' %}
                 <th>{{ trans('GoogleEdge\\StudentCheck::admin.actions') }}</th>
               {% endif %}
             </tr>
@@ -111,11 +111,53 @@
                       </button>
                     </form>
                   </td>
+                {% elseif status == 'approved' %}
+                  <td>
+                    <form method="post" action="{{ url('/admin/student-check/' ~ verification.id ~ '/update-approved') }}">
+                      {{ csrf_field() }}
+                      <input
+                        class="form-control form-control-sm mb-2"
+                        type="text"
+                        name="real_name"
+                        value="{{ edit_verification_id == verification.id ? edit_values.real_name : verification.real_name }}"
+                        maxlength="64"
+                        required
+                        autocomplete="name"
+                        aria-label="{{ trans('GoogleEdge\\StudentCheck::verification.fields.real_name') }}"
+                      >
+                      <input
+                        class="form-control form-control-sm mb-2"
+                        type="text"
+                        name="class_code"
+                        value="{{ edit_verification_id == verification.id ? edit_values.class_code : verification.class_code }}"
+                        pattern="[1-9][0-9]{2}"
+                        maxlength="3"
+                        inputmode="numeric"
+                        required
+                        aria-label="{{ trans('GoogleEdge\\StudentCheck::verification.fields.class_code') }}"
+                      >
+                      <input
+                        class="form-control form-control-sm mb-2"
+                        type="text"
+                        name="seat_number"
+                        value="{{ edit_verification_id == verification.id ? edit_values.seat_number : verification.seat_number }}"
+                        pattern="[1-9][0-9]{0,2}"
+                        maxlength="3"
+                        inputmode="numeric"
+                        required
+                        aria-label="{{ trans('GoogleEdge\\StudentCheck::verification.fields.seat_number') }}"
+                      >
+                      <button class="btn btn-primary btn-sm" type="submit">
+                        <i class="fas fa-save mr-1"></i>
+                        {{ trans('GoogleEdge\\StudentCheck::admin.update') }}
+                      </button>
+                    </form>
+                  </td>
                 {% endif %}
               </tr>
             {% else %}
               <tr>
-                <td colspan="{{ status == 'pending' ? 7 : 6 }}" class="text-center">
+                <td colspan="{{ (status == 'pending' or status == 'approved') ? 7 : 6 }}" class="text-center">
                   {{ trans('GoogleEdge\\StudentCheck::admin.empty') }}
                 </td>
               </tr>

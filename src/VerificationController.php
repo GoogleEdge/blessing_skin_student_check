@@ -66,9 +66,29 @@ class VerificationController extends Controller
             ->paginate(20)
             ->appends(['status' => $status]);
 
+        $editVerificationId = (int) $request->session()->get(
+            'student_check_admin_edit_id',
+            0
+        );
+        $editVerification = $editVerificationId > 0
+            ? StudentVerification::find($editVerificationId)
+            : null;
+
         return view('GoogleEdge\\StudentCheck::admin', [
             'verifications' => $verifications,
             'status' => $status,
+            'edit_verification_id' => $editVerificationId,
+            'edit_values' => [
+                'real_name' => $editVerification
+                    ? old('real_name', $editVerification->real_name)
+                    : null,
+                'class_code' => $editVerification
+                    ? old('class_code', $editVerification->class_code)
+                    : null,
+                'seat_number' => $editVerification
+                    ? old('seat_number', $editVerification->seat_number)
+                    : null,
+            ],
             'empty' => $verifications->isEmpty(),
             'status_labels' => [
                 StudentVerification::STATUS_PENDING => trans('GoogleEdge\\StudentCheck::admin.pending'),
@@ -131,6 +151,42 @@ class VerificationController extends Controller
         return back()->with(
             'student_check_admin_success',
             trans('GoogleEdge\\StudentCheck::admin.reject_success')
+        );
+    }
+
+    public function updateApproved(Request $request, StudentVerification $verification)
+    {
+        if ($verification->status !== StudentVerification::STATUS_APPROVED) {
+            return back()->with(
+                'student_check_admin_error',
+                trans('GoogleEdge\\StudentCheck::admin.only_approved')
+            );
+        }
+
+        $result = StudentIdentity::validate([
+            'real_name' => $request->input('real_name'),
+            'class_code' => $request->input('class_code'),
+            'seat_number' => $request->input('seat_number'),
+        ]);
+
+        if ($result['error'] !== null) {
+            return back()
+                ->withInput()
+                ->with('student_check_admin_edit_id', $verification->id)
+                ->with(
+                    'student_check_admin_error',
+                    trans('GoogleEdge\\StudentCheck::messages.'.$result['error'])
+                );
+        }
+
+        $verification->real_name = $result['data']['real_name'];
+        $verification->class_code = $result['data']['class_code'];
+        $verification->seat_number = $result['data']['seat_number'];
+        $verification->save();
+
+        return back()->with(
+            'student_check_admin_success',
+            trans('GoogleEdge\\StudentCheck::admin.update_success')
         );
     }
 }
